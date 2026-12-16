@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="StudyPlanner : vue d'ensemble de votre planning de révision, tâches prioritaires et échéances.">
+  <title>Tableau de bord — StudyPlanner</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu principal</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html" aria-label="StudyPlanner, retour au tableau de bord">
+        <img class="logo-img" src="C:\Users\msi\Desktop\htmlprojectdsjscss\images\logo (2).png" alt="" width="40" height="40" onerror="this.style.display='none';this.nextElementSibling.hidden=false;">
+        
+        <span>Revezli</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-principal">Menu</button>
+      <nav class="site-nav" id="menu-principal" aria-label="Navigation principale">
+        <ul>
+          <li><a href="index.html" aria-current="page">Tableau de bord</a></li>
+          <li><a href="matieres.html">Matières</a></li>
+          <li><a href="planning.html">Planning</a></li>
+          <li><a href="pomodoro.html">Pomodoro</a></li>
+          <li><a href="statistiques.html">Statistiques</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenu" class="container">
+    <section class="page-top" aria-labelledby="titre-page">
+      <div class="page-top__row">
+        <div>
+          <p class="eyebrow" id="today-label"></p>
+          <h1 id="titre-page">Tableau de bord</h1>
+        </div>
+        <div class="btn-group">
+          <a class="btn btn--secondary" href="pomodoro.html">Lancer un Pomodoro</a>
+          <a class="btn" href="matieres.html#taches">Gérer mes tâches</a>
+        </div>
+      </div>
+    </section>
+
+  
+    <section aria-labelledby="titre-alertes">
+      <h2 id="titre-alertes" class="visually-hidden">Alertes d'échéance</h2>
+      <div class="notices" id="alerts" role="status" aria-live="polite"></div>
+    </section>
+
+    <section aria-labelledby="titre-resume">
+      <h2 id="titre-resume" class="visually-hidden">Résumé</h2>
+      <div class="stat-cards">
+        <article class="scard">
+          <span class="scard__icon scard__icon--pink" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg></span>
+          <span class="scard__label">Tâches à faire</span>
+          <span class="scard__value" id="stat-todo">0</span>
+          <span class="scard__hint">à réaliser</span>
+        </article>
+        <article class="scard">
+          <span class="scard__icon scard__icon--lav" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.5"/></svg></span>
+          <span class="scard__label">Tâches terminées</span>
+          <span class="scard__value" id="stat-done">0</span>
+          <span class="scard__hint">travail accompli</span>
+        </article>
+        <article class="scard scard--late">
+          <span class="scard__icon scard__icon--late" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2L12 3z"/><path d="M12 10v4M12 17.5h.01"/></svg></span>
+          <span class="scard__label">En retard</span>
+          <span class="scard__value" id="stat-late">0</span>
+          <span class="scard__hint">échéance dépassée</span>
+        </article>
+        <article class="scard">
+          <span class="scard__icon scard__icon--pink" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+          <span class="scard__label">Échéances proches</span>
+          <span class="scard__value" id="stat-soon">0</span>
+          <span class="scard__hint">dans les 3 jours</span>
+        </article>
+      </div>
+    </section>
+
+
+    <section class="section" aria-labelledby="titre-progression">
+      <h2 id="titre-progression">Progression globale</h2>
+      <div class="panel">
+        <div class="progress-label">
+          <span id="progress-text">0 tâche terminée sur 0</span>
+          <strong id="progress-percent">0 %</strong>
+        </div>
+        <div class="progress" role="progressbar" aria-labelledby="titre-progression"
+             aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress">
+          <div class="progress__bar" id="progress-bar"></div>
+        </div>
+        <ul class="subject-progress" id="subject-progress" aria-label="Progression par matière"></ul>
+      </div>
+    </section>
+
+    
+    <div class="duo">
+      <section class="section" aria-labelledby="titre-prioritaires">
+        <h2 id="titre-prioritaires">Tâches prioritaires</h2>
+        <div class="panel panel--list"><ul class="rows" id="priority-list"></ul></div>
+      </section>
+
+      <section class="section" aria-labelledby="titre-echeances">
+        <h2 id="titre-echeances">Prochaines échéances</h2>
+        <div class="panel panel--list"><ul class="rows" id="upcoming-list"></ul></div>
+      </section>
+    </div>
+
+    <p class="demo-reset">
+      <button type="button" class="link-btn" id="reset-demo">Réinitialiser les données de démonstration</button>
+    </p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p><strong>StudyPlanner</strong> · Organisez vos révisions, restez régulier, réussissez vos examens.</p>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

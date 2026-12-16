@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="StudyPlanner : suivez votre temps de travail, vos tâches achevées et vos objectifs hebdomadaires.">
+  <title>Statistiques — StudyPlanner</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/statistiques.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu principal</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html" aria-label="StudyPlanner, retour au tableau de bord">
+        <img class="logo-img" src="C:\Users\msi\Desktop\htmlprojectdsjscss\images\logo (2).png" alt="" width="40" height="40" onerror="this.style.display='none';this.nextElementSibling.hidden=false;">
+        
+        <span>Revezli</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-principal">Menu</button>
+      <nav class="site-nav" id="menu-principal" aria-label="Navigation principale">
+        <ul>
+          <li><a href="index.html">Tableau de bord</a></li>
+          <li><a href="matieres.html">Matières</a></li>
+          <li><a href="planning.html">Planning</a></li>
+          <li><a href="pomodoro.html">Pomodoro</a></li>
+          <li><a href="statistiques.html" aria-current="page">Statistiques</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenu" class="container">
+    <!-- En-tête -->
+    <section class="page-top" aria-labelledby="titre-page">
+      <div class="page-top__row">
+        <div>
+          <p class="eyebrow" id="week-label"></p>
+          <h1 id="titre-page">Statistiques</h1>
+        </div>
+        <button type="button" class="btn" id="open-goals">Définir mes objectifs</button>
+      </div>
+    </section>
+
+    <!-- Vue d'ensemble -->
+    <section aria-labelledby="titre-global">
+      <h2 id="titre-global" class="visually-hidden">Vue d'ensemble</h2>
+      <div class="stat-cards">
+        <article class="scard">
+          <span class="scard__icon scard__icon--pink" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+          <span class="scard__label">Temps étudié</span>
+          <span class="scard__value" id="stat-total-time">0 min</span>
+          <span class="scard__hint">depuis le début</span>
+        </article>
+        <article class="scard">
+          <span class="scard__icon scard__icon--lav" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>
+          <span class="scard__label">Cette semaine</span>
+          <span class="scard__value" id="stat-week-time">0 min</span>
+          <span class="scard__hint" id="stat-week-hint">aucun objectif défini</span>
+          <div class="scard__bar" aria-hidden="true"><span id="stat-week-bar"></span></div>
+        </article>
+        <article class="scard">
+          <span class="scard__icon scard__icon--pink" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.5"/></svg></span>
+          <span class="scard__label">Tâches terminées</span>
+          <span class="scard__value" id="stat-tasks">0 / 0</span>
+          <span class="scard__hint">toutes matières</span>
+        </article>
+        <article class="scard">
+          <svg class="scard__ring" viewBox="0 0 48 48" aria-hidden="true">
+            <circle class="scard__ring-track" cx="24" cy="24" r="20"/>
+            <circle class="scard__ring-bar" id="stat-rate-ring" cx="24" cy="24" r="20"/>
+          </svg>
+          <span class="scard__label">Taux de réalisation</span>
+          <span class="scard__value" id="stat-rate">0 %</span>
+          <span class="scard__hint">tâches terminées / créées</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- Activité et répartition -->
+    <section class="section" aria-labelledby="titre-activite">
+      <h2 id="titre-activite">Activité</h2>
+      <div class="split">
+        <div class="panel">
+          <h3>Cette semaine, jour par jour</h3>
+          <div class="week" id="chart-week" role="img" aria-label="Temps étudié chaque jour de la semaine"></div>
+        </div>
+        <div class="panel">
+          <h3>Répartition du temps</h3>
+          <div class="donut-wrap" id="chart-donut"></div>
+          <ul class="donut-legend" id="legend" aria-label="Légende des matières"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Taux de réalisation par matière -->
+    <section class="section" aria-labelledby="titre-graphiques">
+      <h2 id="titre-graphiques">Taux de réalisation par matière</h2>
+      <div class="rings" id="chart-rate"></div>
+    </section>
+
+    <!-- Objectifs hebdomadaires -->
+    <section class="section" aria-labelledby="titre-objectifs">
+      <h2 id="titre-objectifs">Objectifs hebdomadaires</h2>
+      <div class="panel">
+        <p class="panel__note">Temps réalisé cette semaine (du lundi au dimanche) comparé à l'objectif. Le trait brun marque l'objectif.</p>
+        <div class="bar-chart" id="chart-goals"></div>
+      </div>
+    </section>
+
+    <!-- Tableau détaillé -->
+    <section class="section" aria-labelledby="titre-detail">
+      <h2 id="titre-detail">Détail</h2>
+      <div class="table-wrap">
+        <table>
+          <caption class="visually-hidden">Statistiques détaillées par matière</caption>
+          <thead>
+            <tr>
+              <th scope="col">Matière</th>
+              <th scope="col">Temps étudié</th>
+              <th scope="col">Cette semaine</th>
+              <th scope="col">Tâches terminées</th>
+              <th scope="col">Taux</th>
+            </tr>
+          </thead>
+          <tbody id="detail-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>StudyPlanner — projet pédagogique. Données fictives, enregistrées uniquement dans votre navigateur (LocalStorage).</p>
+    </div>
+  </footer>
+
+  <!-- Fenêtre : objectifs -->
+  <dialog class="modal" id="goals-modal" aria-labelledby="goals-title">
+    <div class="modal__head">
+      <h2 id="goals-title">Mes objectifs hebdomadaires</h2>
+      <button type="button" class="icon-btn" data-close aria-label="Fermer">✕</button>
+    </div>
+    <form id="goals-form" class="form" novalidate>
+      <div class="goals-fields" id="goals-fields"></div>
+      <p class="field-hint">En minutes par semaine (60 min = 1 h). Laissez vide pour ne pas fixer d'objectif.</p>
+      <div class="btn-group">
+        <button type="submit" class="btn" id="goals-submit">Enregistrer les objectifs</button>
+        <button type="button" class="btn btn--ghost" data-close>Annuler</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/statistiques.js"></script>
+</body>
+</html>

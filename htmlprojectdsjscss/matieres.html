@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="StudyPlanner : organisez vos matières et vos tâches de révision.">
+  <title>Matières et tâches — StudyPlanner</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/matieres.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu principal</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html" aria-label="StudyPlanner, retour au tableau de bord">
+        <img class="logo-img" src="C:\Users\msi\Desktop\htmlprojectdsjscss\images\logo (2).png" alt="" width="40" height="40" onerror="this.style.display='none';this.nextElementSibling.hidden=false;">
+        
+        <span>Revezli</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-principal">Menu</button>
+      <nav class="site-nav" id="menu-principal" aria-label="Navigation principale">
+        <ul>
+          <li><a href="index.html">Tableau de bord</a></li>
+          <li><a href="matieres.html" aria-current="page">Matières</a></li>
+          <li><a href="planning.html">Planning</a></li>
+          <li><a href="pomodoro.html">Pomodoro</a></li>
+          <li><a href="statistiques.html">Statistiques</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenu" class="container">
+    <div id="view-subjects">
+    <section class="page-head" aria-labelledby="titre-page">
+      <div class="page-head__top">
+        <div>
+          <p class="eyebrow" data-today></p>
+          <h1 id="titre-page">Mes matières</h1>
+          <p class="lead">Every study session takes you one step closer to your dreams</p>
+        </div>
+        <div class="btn-group">
+          <a class="btn btn--secondary" href="#taches">Voir les tâches →</a>
+          <button type="button" class="btn" id="open-subject">＋ Nouvelle matière</button>
+        </div>
+      </div>
+      <dl class="stats">
+          <div class="stat"><dt>Matières</dt><dd id="stat-subjects">0</dd></div>
+          <div class="stat"><dt>Tâches</dt><dd id="stat-tasks">0</dd></div>
+          <div class="stat"><dt>Terminées</dt><dd id="stat-done">0</dd></div>
+          <div class="stat"><dt>Progression globale</dt><dd id="stat-progress">0</dd></div>
+      </dl>
+    </section>
+
+    <section class="section" aria-labelledby="titre-matieres">
+      <h2 id="titre-matieres">Toutes les matières</h2>
+      <div class="subject-tools">
+        <input type="search" id="subject-search" class="search-input" placeholder="Rechercher une matière..." aria-label="Rechercher une matière" autocomplete="off">
+        <p class="muted" id="subject-count" aria-live="polite"></p>
+      </div>
+      <ul class="subject-grid" id="subject-list"></ul>
+    </section>
+
+    </div>
+
+    <div id="view-tasks" hidden>
+    <section class="task-head" aria-labelledby="titre-taches">
+      <div class="task-head__main">
+        <a class="back-icon" href="#" aria-label="Retour aux matières" title="Retour aux matières">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 4L6.5 10l6 6"/></svg>
+        </a>
+        <div>
+          <h1 id="titre-taches">Toutes les tâches</h1>
+          <ul class="chips" aria-label="Chiffres clés">
+            <li><b id="view-todo">0</b> à faire</li>
+            <li><b id="view-done">0</b> terminées</li>
+            <li><b id="view-late">0</b> en retard</li>
+            <li id="view-progress">0</li>
+          </ul>
+        </div>
+      </div>
+      <button type="button" class="btn" id="open-task">＋ Nouvelle tâche</button>
+    </section>
+
+    <section class="section" aria-label="Liste des tâches">
+      <div class="tabs" id="status-tabs" role="group" aria-label="Filtrer par statut">
+        <button type="button" data-status="">Toutes <span id="tab-all"></span></button>
+        <button type="button" data-status="a-faire">À faire <span id="tab-todo"></span></button>
+        <button type="button" data-status="termine">Terminées <span id="tab-done"></span></button>
+      </div>
+      <input type="hidden" id="filter-subject">
+      <input type="hidden" id="filter-status">
+
+      <div class="toolbar" role="search" aria-label="Recherche et filtres des tâches">
+        <input type="search" id="filter-search" class="search-input" placeholder="Rechercher une tâche..." aria-label="Rechercher une tâche" autocomplete="off">
+        <select id="filter-priority" aria-label="Priorité">
+          <option value="">Priorité : toutes</option>
+          <option value="haute">Haute</option>
+          <option value="moyenne">Moyenne</option>
+          <option value="basse">Basse</option>
+        </select>
+        <select id="filter-sort" aria-label="Tri">
+          <option value="due-asc">Échéance proche</option>
+          <option value="due-desc">Échéance lointaine</option>
+          <option value="priority">Priorité</option>
+        </select>
+        <button type="button" class="link-btn" id="filter-reset">Réinitialiser</button>
+      </div>
+
+      <p class="result-count" id="result-count" aria-live="polite"></p>
+
+      <div class="board" id="board"></div>
+    </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>StudyPlanner — projet pédagogique. Données fictives, enregistrées uniquement dans votre navigateur (LocalStorage).</p>
+    </div>
+  </footer>
+
+
+  <dialog class="modal" id="subject-modal" aria-labelledby="subject-form-title">
+    <div class="modal__head">
+      <h2 id="subject-form-title">Nouvelle matière</h2>
+      <button type="button" class="icon-btn" data-close aria-label="Fermer">✕</button>
+    </div>
+    <form id="subject-form" class="form" novalidate>
+      <div class="field">
+        <label for="subject-name">Nom de la matière <span class="required">*</span></label>
+        <input type="text" id="subject-name" maxlength="40" autocomplete="off" placeholder="Ex. : Algorithmique" aria-describedby="subject-name-error">
+        <p class="field-error" id="subject-name-error"></p>
+      </div>
+      <div class="field">
+        <label for="subject-emoji">Emoji</label>
+        <input type="text" id="subject-emoji" maxlength="8" placeholder="Choisissez ou tapez un emoji">
+        <div class="emoji-picker" id="emoji-picker" role="group" aria-label="Emojis suggérés"></div>
+      </div>
+      <div class="form-row">
+        <div class="field">
+          <label for="subject-color">Couleur</label>
+          <input type="color" id="subject-color" value="#d98baa">
+        </div>
+        <div class="field">
+          <label for="subject-coef">Coefficient (facultatif)</label>
+          <input type="number" id="subject-coef" min="1" max="10" step="1" placeholder="1 à 10" aria-describedby="subject-coef-error">
+          <p class="field-error" id="subject-coef-error"></p>
+        </div>
+      </div>
+      <div class="btn-group">
+        <button type="submit" class="btn" id="subject-submit">Ajouter la matière</button>
+        <button type="button" class="btn btn--ghost" data-close>Annuler</button>
+      </div>
+    </form>
+  </dialog>
+
+ 
+  <dialog class="modal" id="task-modal" aria-labelledby="task-form-title">
+    <div class="modal__head">
+      <h2 id="task-form-title">Nouvelle tâche</h2>
+      <button type="button" class="icon-btn" data-close aria-label="Fermer">✕</button>
+    </div>
+    <form id="task-form" class="form" novalidate>
+      <div class="field">
+        <label for="task-subject">Matière <span class="required">*</span></label>
+        <select id="task-subject" aria-describedby="task-subject-error"></select>
+        <p class="field-error" id="task-subject-error"></p>
+      </div>
+      <div class="field">
+        <label for="task-title">Titre <span class="required">*</span></label>
+        <input type="text" id="task-title" maxlength="80" autocomplete="off" placeholder="Ex. : Réviser les tris" aria-describedby="task-title-error">
+        <p class="field-error" id="task-title-error"></p>
+      </div>
+      <div class="field">
+        <label for="task-description">Description</label>
+        <textarea id="task-description" maxlength="300" placeholder="Chapitres, exercices..."></textarea>
+      </div>
+      <div class="form-row">
+        <div class="field">
+          <label for="task-priority">Priorité <span class="required">*</span></label>
+          <select id="task-priority">
+            <option value="haute">Haute</option>
+            <option value="moyenne" selected>Moyenne</option>
+            <option value="basse">Basse</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="task-status">Statut</label>
+          <select id="task-status">
+            <option value="a-faire">À faire</option>
+            <option value="termine">Terminée</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="field">
+          <label for="task-due">Échéance <span class="required">*</span></label>
+          <input type="date" id="task-due" aria-describedby="task-due-error">
+          <p class="field-error" id="task-due-error"></p>
+        </div>
+        <div class="field">
+          <label for="task-duration">Durée estimée (min) <span class="required">*</span></label>
+          <input type="number" id="task-duration" min="5" max="600" step="5" placeholder="Ex. : 60" aria-describedby="task-duration-error">
+          <p class="field-error" id="task-duration-error"></p>
+        </div>
+      </div>
+      <div class="field">
+        <label for="task-progress">Progression : <output id="task-progress-value">0 %</output></label>
+        <input type="range" id="task-progress" min="0" max="100" step="5" value="0">
+      </div>
+      <div class="btn-group">
+        <button type="submit" class="btn" id="task-submit">Ajouter la tâche</button>
+        <button type="button" class="btn btn--ghost" data-close>Annuler</button>
+      </div>
+    </form>
+  </dialog>
+
+
+  <dialog class="modal" id="detail-modal" aria-labelledby="detail-title">
+    <div class="modal__head">
+      <h2 id="detail-title"></h2>
+      <button type="button" class="icon-btn" data-close aria-label="Fermer">✕</button>
+    </div>
+    <div id="detail-body"></div>
+    <div class="field">
+      <label for="detail-progress">Progression : <output id="detail-progress-value"></output></label>
+      <input type="range" id="detail-progress" min="0" max="100" step="5">
+    </div>
+  </dialog>
+
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/matieres.js"></script>
+</body>
+</html>

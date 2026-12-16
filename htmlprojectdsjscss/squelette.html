@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="StudyPlanner : planifiez vos révisions, suivez vos tâches et mesurez vos progrès.">
+  <title>Titre de la page — StudyPlanner</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu principal</a>
+
+  <!-- En-tête et navigation (identiques sur les 5 pages) -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html" aria-label="StudyPlanner, retour au tableau de bord">
+        <span class="logo-mark" aria-hidden="true">SP</span>
+        <span>StudyPlanner</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-principal">Menu</button>
+
+      <nav class="site-nav" id="menu-principal" aria-label="Navigation principale">
+        <ul>
+          <li><a href="index.html">Tableau de bord</a></li>
+          <li><a href="matieres.html">Matières</a></li>
+          <li><a href="planning.html">Planning</a></li>
+          <li><a href="pomodoro.html">Pomodoro</a></li>
+          <li><a href="statistiques.html">Statistiques</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Contenu spécifique à la page -->
+  <main id="contenu" class="container">
+    <div class="page-header">
+      <h1>Titre de la page</h1>
+      <p>Courte description de l'objectif de la page.</p>
+    </div>
+
+    <section class="section" aria-labelledby="titre-section">
+      <h2 id="titre-section">Titre de section</h2>
+      <!-- Contenu de la page -->
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>StudyPlanner — projet pédagogique. Données fictives, enregistrées uniquement dans votre navigateur (LocalStorage).</p>
+    </div>
+  </footer>
+
+  <!-- Ordre de chargement : données, stockage, utilitaires, puis le script de la page -->
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/common.js"></script>
+  <!-- <script src="js/nom-de-la-page.js"></script> -->
+</body>
+</html>

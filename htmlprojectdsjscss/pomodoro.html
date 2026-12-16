@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="StudyPlanner : minuteur Pomodoro pour rester concentré pendant vos révisions.">
+  <title>Pomodoro — StudyPlanner</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/pomodoro.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu principal</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html" aria-label="StudyPlanner, retour au tableau de bord">
+        <img class="logo-img" src="C:\Users\msi\Desktop\htmlprojectdsjscss\images\logo (2).png" alt="" width="40" height="40" onerror="this.style.display='none';this.nextElementSibling.hidden=false;">
+        
+        <span>Revezli</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-principal">Menu</button>
+      <nav class="site-nav" id="menu-principal" aria-label="Navigation principale">
+        <ul>
+          <li><a href="index.html">Tableau de bord</a></li>
+          <li><a href="matieres.html">Matières</a></li>
+          <li><a href="planning.html">Planning</a></li>
+          <li><a href="pomodoro.html" aria-current="page">Pomodoro</a></li>
+          <li><a href="statistiques.html">Statistiques</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <button type="button" class="focus-exit" id="exit-focus" hidden>✕ Quitter le mode focus</button>
+
+  <main id="contenu" class="container">
+    <!-- En-tête -->
+    <section class="page-top" aria-labelledby="titre-page">
+      <div class="page-top__row">
+        <div>
+          <p class="eyebrow">Concentration</p>
+          <h1 id="titre-page">Minuteur Pomodoro</h1>
+        </div>
+        <div class="btn-group">
+          <button type="button" class="btn btn--dark" id="open-focus">⛶ Mode focus</button>
+          <button type="button" class="btn btn--secondary" id="open-history">🕘 Historique</button>
+          <button type="button" class="btn btn--secondary" id="open-settings">⚙ Durées</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Minuteur sur fond photo -->
+    <section class="focus" aria-labelledby="titre-minuteur">
+      <h2 id="titre-minuteur" class="visually-hidden">Minuteur</h2>
+
+      <div class="timer-card" id="timer-card">
+        <div class="alert alert--ok" id="timer-alert" role="status" hidden></div>
+
+        <span class="timer-mode" id="timer-mode">Travail</span>
+
+        <div class="timer-ring" id="timer-progress" role="progressbar" aria-label="Progression de la session"
+             aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <svg viewBox="0 0 280 280" aria-hidden="true">
+            <circle class="timer-ring__track" cx="140" cy="140" r="124"/>
+            <circle class="timer-ring__bar" id="timer-ring-bar" cx="140" cy="140" r="124"/>
+          </svg>
+          <p class="timer-display" id="timer-display" role="timer">25:00</p>
+        </div>
+        <p class="timer-sub" id="timer-sub"></p>
+
+        <div class="field timer-link">
+          <label for="timer-link">Matière ou tâche travaillée <span class="required" aria-hidden="true">*</span></label>
+          <select id="timer-link" aria-describedby="timer-link-error"></select>
+          <p class="field-error" id="timer-link-error"></p>
+        </div>
+
+        <div class="timer-controls">
+          <button type="button" class="btn btn--large btn--dark" id="btn-start">Démarrer</button>
+          <button type="button" class="btn btn--large btn--secondary" id="btn-pause" disabled>Pause</button>
+          <button type="button" class="btn btn--large btn--ghost" id="btn-reset">Réinitialiser</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>StudyPlanner — projet pédagogique. Données fictives, enregistrées uniquement dans votre navigateur (LocalStorage).</p>
+    </div>
+  </footer>
+
+  <!-- Fenêtre : historique -->
+  <dialog class="modal modal--wide" id="history-modal" aria-labelledby="titre-historique">
+    <div class="modal__head">
+      <div>
+        <h2 id="titre-historique">Historique des sessions</h2>
+        <p class="result-count" id="history-count" aria-live="polite"></p>
+      </div>
+      <button type="button" class="icon-btn" data-close aria-label="Fermer">✕</button>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <caption class="visually-hidden">Sessions de travail terminées, de la plus récente à la plus ancienne</caption>
+        <thead>
+          <tr>
+            <th scope="col">Date</th>
+            <th scope="col">Matière</th>
+            <th scope="col">Tâche</th>
+            <th scope="col">Durée</th>
+          </tr>
+        </thead>
+        <tbody id="history-body"></tbody>
+      </table>
+    </div>
+    <div class="btn-group modal__foot">
+      <button type="button" class="btn btn--small btn--ghost" id="clear-history">Effacer l'historique</button>
+      <button type="button" class="btn btn--ghost" data-close>Fermer</button>
+    </div>
+  </dialog>
+
+  <!-- Fenêtre : durées -->
+  <dialog class="modal" id="settings-modal" aria-labelledby="settings-title">
+    <div class="modal__head">
+      <h2 id="settings-title">Durées du minuteur</h2>
+      <button type="button" class="icon-btn" data-close aria-label="Fermer">✕</button>
+    </div>
+    <form id="settings-form" class="form" novalidate>
+      <div class="form-row">
+        <div class="field">
+          <label for="setting-work">Travail (min)</label>
+          <input type="number" id="setting-work" min="1" max="120" step="1" inputmode="numeric" aria-describedby="setting-work-error">
+          <p class="field-error" id="setting-work-error"></p>
+        </div>
+        <div class="field">
+          <label for="setting-pause">Pause (min)</label>
+          <input type="number" id="setting-pause" min="1" max="60" step="1" inputmode="numeric" aria-describedby="setting-pause-error">
+          <p class="field-error" id="setting-pause-error"></p>
+        </div>
+      </div>
+      <p class="field-hint">Par défaut : 25 minutes de travail et 5 minutes de pause.</p>
+      <div class="btn-group">
+        <button type="submit" class="btn" id="settings-submit">Appliquer les durées</button>
+        <button type="button" class="btn btn--ghost" data-close>Annuler</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/pomodoro.js"></script>
+</body>
+</html>

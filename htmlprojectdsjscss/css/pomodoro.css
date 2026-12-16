@@ -1,0 +1,127 @@
+/* Page Pomodoro — thème rose pastel (à charger après style.css) */
+:root {
+  --baby-pink: #F8C8DC;
+  --rose: #F4AFC8;
+  --dusty: #D98BAA;
+  --cream: #FFF8F2;
+  --lavender: #E8DDF8;
+  --brown: #65515A;
+
+  --primary: var(--dusty);
+  --primary-dark: var(--brown);
+  --primary-soft: var(--lavender);
+  --bg: var(--cream);
+  --text: var(--brown);
+  --muted: #7a656e;
+  --border: #f2d9e3;
+  --radius: 18px;
+  --shadow: 0 4px 14px rgba(101, 81, 90, .08);
+  --shadow-hover: 0 10px 24px rgba(101, 81, 90, .16);
+}
+
+/* ----- Éléments communs (identiques à la page Matières) ----- */
+.site-header { background: #fffdfb; }
+.logo-mark { background: var(--rose); color: #4a3a42; }
+.site-nav a[aria-current="page"] { background: var(--baby-pink); color: #4a3a42; }
+
+.btn { background: var(--rose); color: #4a3a42; border-radius: 999px; }
+.btn:hover { background: var(--baby-pink); }
+.btn--secondary { background: #fff; color: var(--brown); border-color: var(--dusty); }
+.btn--ghost { background: transparent; border-color: var(--border); }
+a.btn { color: #4a3a42; }
+a.btn--secondary { color: var(--brown); }
+
+.icon-btn { width: 34px; height: 34px; border: 0; border-radius: 50%; background: transparent; color: var(--brown); font-size: 1.1rem; cursor: pointer; }
+.icon-btn:hover { background: var(--lavender); }
+.link-btn { background: none; border: 0; font: inherit; font-size: .9rem; font-weight: 600; color: #9c4f70; cursor: pointer; padding: .4rem .5rem; }
+.link-btn:hover { text-decoration: underline; }
+
+/* ----- En-tête ----- */
+.page-top { margin-bottom: 1.5rem; }
+.page-top__row { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; align-items: flex-end; justify-content: space-between; margin-bottom: 1rem; }
+.eyebrow { margin: 0 0 .2rem; font-size: .78rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: #9c4f70; }
+.page-top h1 { margin: 0; font-size: clamp(1.6rem, 3.5vw, 2.1rem); letter-spacing: -.02em; }
+.kpis { display: grid; grid-template-columns: repeat(4, 1fr); margin: 0; background: #fff; border: 1px solid var(--border); border-radius: 20px; box-shadow: var(--shadow); overflow: hidden; }
+.kpi { position: relative; display: flex; flex-direction: column; gap: .1rem; padding: .9rem 1.2rem; border-left: 1px solid var(--border); }
+.kpi:first-child { border-left: 0; }
+.kpi dt { font-size: .75rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.kpi dd { margin: 0; font-size: 1.9rem; font-weight: 700; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.kpi small { font-size: .8rem; color: var(--muted); }
+.kpi--warn dd { color: #b23a48; }
+.kpi__bar { height: 6px; margin-top: .35rem; background: #f6e8ee; border-radius: 999px; overflow: hidden; }
+.kpi__bar span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--dusty), var(--rose)); border-radius: 999px; transition: width .6s ease; }
+@media (max-width: 700px) {
+  .kpis { grid-template-columns: repeat(2, 1fr); }
+  .kpi:nth-child(3) { border-left: 0; }
+  .kpi:nth-child(n+3) { border-top: 1px solid var(--border); }
+}
+
+.modal { width: min(480px, calc(100% - 2rem)); max-height: 90vh; overflow-y: auto; border: 0; border-radius: 24px; padding: 1.5rem; background: var(--cream); color: var(--brown); box-shadow: 0 20px 50px rgba(101, 81, 90, .3); }
+.modal::backdrop { background: rgba(101, 81, 90, .5); }
+.modal__head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+.modal__head h2 { margin: 0; }
+.dialog { background: var(--cream); color: var(--brown); }
+
+.btn--small { padding: .3rem .85rem; font-size: .85rem; }
+.btn--dark { background: var(--brown); color: var(--cream); }
+.btn--dark:hover { background: #4d3b44; }
+.btn--large { padding: .8rem 1.5rem; font-size: 1.05rem; }
+
+/* ----- Minuteur sur fond photo -----
+   Déposez votre photo dans images/pomodoro-bg.jpg (sans photo, le dégradé rose s'affiche). */
+.focus {
+  --photo: url("../images/belle-peinture-paysage_23-2151894728.avif");
+  display: grid; place-items: center; margin-bottom: 2rem; padding: clamp(1.25rem, 4vw, 3rem) 1rem;
+  border-radius: 28px; box-shadow: 0 12px 30px rgba(101, 81, 90, .18);
+  background:
+    linear-gradient(rgba(101, 81, 90, .28), rgba(101, 81, 90, .28)),
+    var(--photo) center / cover no-repeat,
+    radial-gradient(circle at 20% 20%, #fbd5e4, transparent 50%),
+    radial-gradient(circle at 85% 80%, #dccdf3, transparent 55%),
+    linear-gradient(135deg, #f4afc8, #d98baa);
+}
+.timer-card {
+  width: min(460px, 100%); padding: 1.75rem 1.5rem 1.5rem; text-align: center;
+  background: rgba(255, 248, 242, .84); border: 1px solid rgba(255, 255, 255, .7); border-radius: 28px;
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 20px 50px rgba(60, 40, 50, .25);
+}
+.timer-mode { display: inline-block; margin-bottom: .75rem; padding: .25rem 1rem; font-size: .85rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; border-radius: 999px; background: var(--brown); color: var(--cream); }
+.timer-card--break .timer-mode { background: #3f8f68; }
+
+.timer-ring { position: relative; width: min(280px, 72vw); aspect-ratio: 1; margin: 0 auto; }
+.timer-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.timer-ring circle { fill: none; stroke-width: 12; }
+.timer-ring__track { stroke: rgba(217, 139, 170, .25); }
+.timer-ring__bar { stroke: var(--dusty); stroke-linecap: round; stroke-dasharray: 779; stroke-dashoffset: 779; transition: stroke-dashoffset .3s linear; }
+.timer-card--break .timer-ring__bar { stroke: #3f8f68; }
+.timer-display { position: absolute; inset: 0; display: grid; place-content: center; margin: 0; font-size: clamp(2.8rem, 13vw, 4.1rem); font-weight: 800; letter-spacing: 1px; font-variant-numeric: tabular-nums; color: var(--brown); }
+.timer-sub { min-height: 1.5em; margin: .75rem 0 1rem; font-size: .92rem; color: var(--muted); }
+
+.timer-link { text-align: left; margin-bottom: 1.1rem; }
+.timer-link select { border-radius: 999px; border-width: 1px; background-color: #fff; }
+.timer-controls { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; }
+.timer-controls .btn { flex: 1 1 auto; min-width: 120px; }
+.timer-card .alert { margin: 0 0 1rem; text-align: left; border-radius: 14px; }
+
+/* ----- Historique (fenêtre) ----- */
+.modal--wide { width: min(720px, calc(100% - 2rem)); }
+.modal__head .result-count { margin: .15rem 0 0; font-size: .88rem; }
+.modal__foot { justify-content: space-between; margin-top: 1rem; }
+.table-wrap { border-radius: 16px; border-color: var(--border); background: #fff; }
+thead th { background: #fdf1f6; color: var(--muted); font-size: .78rem; text-transform: uppercase; letter-spacing: .06em; }
+tbody tr:hover { background: #fffafc; }
+th, td { border-bottom-color: #f7e8ef; }
+.tag { display: inline-flex; align-items: center; gap: .3rem; padding: .1rem .65rem; font-size: .82rem; font-weight: 600; border-radius: 999px; background: color-mix(in srgb, var(--subject-color, var(--dusty)) 20%, #fff); color: var(--brown); }
+.duration { font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* ----- Mode focus : plein écran, sans en-tête ni menus ----- */
+.focus-exit { position: fixed; top: 1rem; right: 1rem; z-index: 150; padding: .5rem 1rem; font: inherit; font-size: .9rem; font-weight: 600; color: var(--cream); background: rgba(101, 81, 90, .85); border: 0; border-radius: 999px; cursor: pointer; }
+.focus-exit:hover { background: var(--brown); }
+.is-focus .site-header, .is-focus .site-footer, .is-focus .page-top, .is-focus .skip-link { display: none; }
+.is-focus.has-link .timer-link { display: none; }
+.is-focus main { width: 100%; padding: 0; }
+.is-focus .focus { min-height: 100vh; min-height: 100dvh; margin: 0; border-radius: 0; box-shadow: none; }
+.is-focus .timer-card { width: min(560px, 100%); padding: 2.25rem 1.75rem 1.75rem; }
+.is-focus .timer-ring { width: min(380px, 62vmin); }
+.is-focus .timer-display { font-size: clamp(3.2rem, 16vmin, 6rem); }
+.is-focus .timer-sub { font-size: 1.05rem; }

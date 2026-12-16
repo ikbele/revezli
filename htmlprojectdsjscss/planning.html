@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="StudyPlanner : planifiez vos séances de révision dans un planning hebdomadaire.">
+  <title>Planning — StudyPlanner</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/planning.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu principal</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html" aria-label="StudyPlanner, retour au tableau de bord">
+        <img class="logo-img" src="C:\Users\msi\Desktop\htmlprojectdsjscss\images\logo (2).png" alt="" width="40" height="40" onerror="this.style.display='none';this.nextElementSibling.hidden=false;">
+        
+        <span>Revezli</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-principal">Menu</button>
+      <nav class="site-nav" id="menu-principal" aria-label="Navigation principale">
+        <ul>
+          <li><a href="index.html">Tableau de bord</a></li>
+          <li><a href="matieres.html">Matières</a></li>
+          <li><a href="planning.html" aria-current="page">Planning</a></li>
+          <li><a href="pomodoro.html">Pomodoro</a></li>
+          <li><a href="statistiques.html">Statistiques</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenu" class="container">
+    <!-- En-tête -->
+    <section class="page-top" aria-labelledby="titre-page">
+      <div class="page-top__row">
+        <div>
+          <p class="eyebrow" id="today-label"></p>
+          <h1 id="titre-page">Mon planning</h1>
+        </div>
+        <div class="btn-group">
+          <a class="btn btn--secondary" href="matieres.html#taches">Mes tâches →</a>
+          <button type="button" class="btn" id="open-slot">＋ Ajouter une séance</button>
+        </div>
+      </div>
+      <dl class="kpis" aria-label="Chiffres clés">
+        <div class="kpi"><dt>Séances</dt><dd id="stat-slots">0</dd><small id="stat-slots-hint"></small></div>
+        <div class="kpi"><dt>Aujourd'hui</dt><dd id="stat-today">0</dd><small id="stat-today-hint"></small></div>
+        <div class="kpi kpi--warn"><dt>En retard</dt><dd id="stat-late">0</dd><small id="stat-late-hint"></small></div>
+        <div class="kpi">
+          <dt>Planifié</dt><dd id="stat-planned">0 %</dd>
+          <div class="kpi__bar" aria-hidden="true"><span id="stat-planned-bar"></span></div>
+        </div>
+      </dl>
+    </section>
+
+    <!-- Aujourd'hui et retard -->
+    <div class="duo">
+      <section class="panel" aria-labelledby="titre-aujourdhui">
+        <header class="panel__head">
+          <h2 id="titre-aujourdhui">Prévues aujourd'hui</h2>
+          <span class="count" id="today-count">0</span>
+        </header>
+        <ol class="timeline" id="today-list"></ol>
+        <p class="panel__foot" id="today-summary"></p>
+      </section>
+      <section class="panel panel--late" aria-labelledby="titre-retard">
+        <header class="panel__head">
+          <h2 id="titre-retard">Tâches en retard</h2>
+          <span class="count count--late" id="late-count">0</span>
+        </header>
+        <ul class="late-list" id="late-list"></ul>
+      </section>
+    </div>
+
+    <!-- Semaine type -->
+    <section class="section" aria-labelledby="titre-planning">
+      <h2 id="titre-planning">Semaine type</h2>
+
+      <div class="planner-filters" role="search" aria-label="Filtres du planning">
+        <div class="tabs" id="day-chips" role="group" aria-label="Filtrer par jour"></div>
+        <input type="hidden" id="filter-day">
+        <select id="filter-subject" class="pill-select" aria-label="Filtrer par matière"></select>
+        <button type="button" class="link-btn" id="filter-reset">Réinitialiser</button>
+      </div>
+
+      <p class="result-count" id="planner-count" aria-live="polite"></p>
+
+      <div class="planner-scroll" role="region" aria-label="Planning hebdomadaire (défilement horizontal sur petit écran)" tabindex="0">
+        <div class="planner-grid" id="planner"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>StudyPlanner — projet pédagogique. Données fictives, enregistrées uniquement dans votre navigateur (LocalStorage).</p>
+    </div>
+  </footer>
+
+  <!-- Fenêtre : ajouter une séance -->
+  <dialog class="modal" id="slot-modal" aria-labelledby="slot-modal-title">
+    <div class="modal__head">
+      <h2 id="slot-modal-title">Ajouter une séance</h2>
+      <button type="button" class="icon-btn" data-close aria-label="Fermer">✕</button>
+    </div>
+    <p class="alert alert--info" id="no-task-msg" hidden>Aucune tâche à planifier. <a href="matieres.html#taches">Créez une tâche</a> dans la page Matières.</p>
+    <form id="slot-form" class="form" novalidate>
+      <div class="field">
+        <label for="slot-task">Tâche <span class="required" aria-hidden="true">*</span></label>
+        <select id="slot-task" aria-describedby="slot-task-error"></select>
+        <p class="field-error" id="slot-task-error"></p>
+      </div>
+      <div class="form-row">
+        <div class="field">
+          <label for="slot-day">Jour <span class="required" aria-hidden="true">*</span></label>
+          <select id="slot-day" aria-describedby="slot-day-error"></select>
+          <p class="field-error" id="slot-day-error"></p>
+        </div>
+        <div class="field">
+          <label for="slot-hour">Heure <span class="required" aria-hidden="true">*</span></label>
+          <select id="slot-hour" aria-describedby="slot-hour-error"></select>
+          <p class="field-error" id="slot-hour-error"></p>
+        </div>
+      </div>
+      <div class="btn-group">
+        <button type="submit" class="btn" id="slot-submit">Ajouter au planning</button>
+        <button type="button" class="btn btn--ghost" data-close>Annuler</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/planning.js"></script>
+</body>
+</html>
